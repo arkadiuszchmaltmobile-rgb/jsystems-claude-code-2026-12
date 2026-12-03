@@ -1,0 +1,104 @@
+{
+  "$source": "https://jsystems.pl/ (computed styles, extracted 2026-12-03)",
+  "colors": {
+    "brand": {
+      "primary": "#800000",
+      "primaryHover": "#C23B3B",
+      "primaryTint": "rgba(128, 0, 0, 0.1)",
+      "logoRed": "#ED1C24",
+      "logoGray": "#656263",
+      "accent": "#EDC82B",
+      "warning": "#F57F17",
+      "success": "#2E7D32",
+      "successBright": "#4CAF50",
+      "successBg": "#E8F5E9",
+      "info": "#006EE9",
+      "infoBg": "rgba(0, 110, 233, 0.1)",
+      "error": "#C23B3B",
+      "errorSoft": "#E0A0A0"
+    },
+    "background": {
+      "default": "#FFFFFF",
+      "light": "#F5F5F5",
+      "dark": "#000000",
+      "darkNavy": "#111827",
+      "darkDeep": "#0B0F1A",
+      "darkRed": "#1A0000",
+      "warningBg": "#FFF8E1",
+      "glassOnDark": "rgba(255, 255, 255, 0.15)",
+      "overlay": "rgba(0, 0, 0, 0.45)"
+    },
+    "text": {
+      "primary": "#000000",
+      "secondary": "#333333",
+      "muted": "#888888",
+      "onDark": "#FFFFFF",
+      "onDarkMuted": "rgba(255, 255, 255, 0.6)",
+      "onDarkSubtle": "rgba(255, 255, 255, 0.85)",
+      "link": "#800000"
+    },
+    "border": {
+      "light": "#E6E6E6",
+      "muted": "#D6D6D6"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "primary": "Poppins, \"Poppins Fallback\", Arial, sans-serif",
+      "secondary": "Inter, \"Inter Fallback\", Arial, sans-serif",
+      "source": "Google Fonts: Poppins 400, 500, 700, 800 (+ italic 400, 700)"
+    },
+    "fontWeights": { "regular": 400, "medium": 500, "semibold": 600, "bold": 700, "extrabold": 800 },
+    "fontSize": {
+      "sm": "14px",
+      "base": "16px",
+      "md": "17px",
+      "lg": "18px",
+      "xl": "22px",
+      "2xl": "25.6px",
+      "display": "36px"
+    },
+    "lineHeight": { "tight": "1.25", "base": "1.3", "relaxed": "1.6" },
+    "letterSpacing": { "heroBadge": "0.2em" }
+  },
+  "spacing": {
+    "1": "4px", "2": "8px", "3": "12px", "4": "16px",
+    "5": "20px", "6": "24px", "7": "28px", "8": "32px",
+    "9": "36px", "10": "40px", "12": "50px"
+  },
+  "borderRadius": {
+    "none": "0px",
+    "sm": "6px",
+    "md": "8px",
+    "lg": "12px",
+    "xl": "16px",
+    "2xl": "20px",
+    "pill": "50px",
+    "circle": "50%"
+  },
+  "shadows": {
+    "button": "0 4px 25px 0 rgba(0, 0, 0, 0.25)",
+    "card": "0 4px 14px 0 rgba(0, 0, 0, 0.12)",
+    "subtle": "0 2px 8px 0 rgba(0, 0, 0, 0.1)"
+  },
+  "components": {
+    "topBar": { "backgroundColor": "#800000", "color": "#FFFFFF", "fontWeight": 700 },
+    "header": { "backgroundColor": "transparent", "padding": "20px 50px", "containerRadius": "50px" },
+    "nav": { "color": "#000000", "activeColor": "#800000", "fontSize": "18px", "fontWeight": 700, "textTransform": "none" },
+    "heroBadge": { "backgroundColor": "#800000", "color": "#FFFFFF", "fontSize": "25.6px", "fontWeight": 800, "padding": "14px 36px", "borderRadius": "50px", "textTransform": "uppercase" },
+    "button": {
+      "primary": { "backgroundColor": "#800000", "color": "#FFFFFF", "padding": "16px 30px", "borderRadius": "0px 8px 8px 0px (search attached) / 50px (standalone)", "fontSize": "16px", "fontWeight": 700 },
+      "secondary": { "backgroundColor": "#FFFFFF", "color": "#800000", "padding": "14px 40px", "borderRadius": "50px", "fontSize": "18px", "fontWeight": 700, "boxShadow": "0 4px 25px 0 rgba(0, 0, 0, 0.25)" },
+      "card": { "backgroundColor": "#FFFFFF", "color": "#800000", "padding": "12px 35px", "borderRadius": "50px", "fontSize": "17px", "fontWeight": 600 },
+      "iconCircle": { "backgroundColor": "#FFFFFF", "color": "#800000", "border": "1px solid #E6E6E6", "borderRadius": "50%", "boxShadow": "0 4px 14px 0 rgba(0, 0, 0, 0.12)" }
+    },
+    "input": { "backgroundColor": "#FFFFFF", "color": "#333333", "fontSize": "14px", "fontWeight": 500, "padding": "8px 14px", "borderRadius": "50px" },
+    "card": { "backgroundColor": "#FFFFFF", "borderRadius": "16px", "boxShadow": "0 4px 14px 0 rgba(0, 0, 0, 0.12)" },
+    "darkSection": { "backgroundColor": "#111827", "headingColor": "#FFFFFF", "headingSize": "22px", "headingWeight": 800, "rowBackground": "rgba(255, 255, 255, 0.04)" },
+    "statusBadge": {
+      "success": { "backgroundColor": "#E8F5E9", "color": "#2E7D32" },
+      "warning": { "backgroundColor": "#FFF8E1", "color": "#F57F17" },
+      "info": { "backgroundColor": "rgba(0, 110, 233, 0.1)", "color": "#006EE9" }
+    }
+  }
+}
