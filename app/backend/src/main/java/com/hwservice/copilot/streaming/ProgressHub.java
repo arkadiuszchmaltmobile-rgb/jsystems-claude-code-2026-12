@@ -16,8 +16,8 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Pipeline progress fan-out keyed by case id (ADR-001 §3.7, §3.10). Keeps the last event so a late subscriber gets
- * the current step at once, and guards one active run per case.
+ * Pipeline progress fan-out keyed by case id (ADR-001 §3.7, §3.10). Keeps the events of the current run so a late
+ * subscriber sees every step already reported, and guards one active run per case.
  */
 public class ProgressHub implements AutoCloseable {
 
@@ -31,7 +31,7 @@ public class ProgressHub implements AutoCloseable {
     }
 
     private final Map<UUID, List<SseEmitter>> emitters = new ConcurrentHashMap<>();
-    private final Map<UUID, Event> last = new ConcurrentHashMap<>();
+    private final Map<UUID, List<Event>> runs = new ConcurrentHashMap<>();
     private final Set<UUID> active = ConcurrentHashMap.newKeySet();
     private final ScheduledExecutorService heartbeat =
             Executors.newSingleThreadScheduledExecutor(Thread.ofVirtual().name("sse-heartbeat").factory());
@@ -44,7 +44,7 @@ public class ProgressHub implements AutoCloseable {
     public boolean tryClaim(UUID caseId) {
         boolean claimed = active.add(caseId);
         if (claimed) {
-            last.remove(caseId);
+            runs.remove(caseId);
         }
         return claimed;
     }
@@ -57,14 +57,21 @@ public class ProgressHub implements AutoCloseable {
         return active.contains(caseId);
     }
 
-    public SseEmitter subscribe(UUID caseId, Event currentWhenIdle) {
-        var emitter = new SseEmitter(EMITTER_TIMEOUT_MS);
-        Event current = last.get(caseId);
-        if (current == null && !active.contains(caseId)) {
-            current = currentWhenIdle;
+    /** Events a new subscriber receives first: the current run so far, its terminal event, or the idle state. */
+    public synchronized List<Event> replay(UUID caseId, Event currentWhenIdle) {
+        List<Event> run = runs.getOrDefault(caseId, List.of());
+        if (run.isEmpty()) {
+            return active.contains(caseId) || currentWhenIdle == null ? List.of() : List.of(currentWhenIdle);
         }
-        if (current != null && current.terminal()) {
-            send(emitter, current);
+        Event lastEvent = run.getLast();
+        return lastEvent.terminal() ? List.of(lastEvent) : List.copyOf(run);
+    }
+
+    public synchronized SseEmitter subscribe(UUID caseId, Event currentWhenIdle) {
+        var emitter = new SseEmitter(EMITTER_TIMEOUT_MS);
+        List<Event> replay = replay(caseId, currentWhenIdle);
+        if (!replay.isEmpty() && replay.getLast().terminal()) {
+            send(emitter, replay.getLast());
             emitter.complete();
             return emitter;
         }
@@ -74,15 +81,13 @@ public class ProgressHub implements AutoCloseable {
         emitter.onCompletion(remove);
         emitter.onTimeout(remove);
         emitter.onError(e -> remove.run());
-        if (current != null) {
-            send(emitter, current);
-        }
+        replay.forEach(event -> send(emitter, event));
         return emitter;
     }
 
-    public void publish(UUID caseId, String name, Object data) {
+    public synchronized void publish(UUID caseId, String name, Object data) {
         var event = new Event(name, data);
-        last.put(caseId, event);
+        runs.computeIfAbsent(caseId, k -> new CopyOnWriteArrayList<>()).add(event);
         var list = emitters.getOrDefault(caseId, List.of());
         for (SseEmitter emitter : list) {
             if (!send(emitter, event)) {
@@ -93,6 +98,7 @@ public class ProgressHub implements AutoCloseable {
         }
         if (event.terminal()) {
             emitters.remove(caseId);
+            runs.put(caseId, new CopyOnWriteArrayList<>(List.of(event)));
         }
     }
 
