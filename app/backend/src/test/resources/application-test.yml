@@ -17,6 +17,13 @@ app:
     api-key: sk-or-test-sentinel-0000
     base-url: http://localhost:1/api/v1
     decisions-url: http://localhost:1/api/alpha/decisions
+  # Tests pin the PRD starting thresholds; production defaults are tuned on the evaluation set (AC-55).
+  jev:
+    thresholds:
+      known-issue-match: 0.80
+      user-caused-damage: 0.80
+      recommended-decision: 0.80
+      next-step: 0.80
   ai:
     timeout: 5s
     case-budget: 30s

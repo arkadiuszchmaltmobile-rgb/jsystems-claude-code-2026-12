@@ -49,11 +49,13 @@ app:
     timeout: ${AI_TIMEOUT_SECONDS:45}s
     case-budget: 120s
   jev:
+    # Chosen on the evaluation set (AC-55): eval/reports/20261204-1308.md, offline sweep 0.50-0.95,
+    # highest correct count with no wrong automatic accept. Re-run `.\mvnw.cmd -Peval verify` after changing them.
     thresholds:
-      known-issue-match: ${JEV_THRESHOLD_KNOWN_ISSUE:0.80}
-      user-caused-damage: ${JEV_THRESHOLD_USER_DAMAGE:0.80}
-      recommended-decision: ${JEV_THRESHOLD_DECISION:0.80}
-      next-step: ${JEV_THRESHOLD_NEXT_STEP:0.80}
+      known-issue-match: ${JEV_THRESHOLD_KNOWN_ISSUE:0.70}
+      user-caused-damage: ${JEV_THRESHOLD_USER_DAMAGE:0.95}
+      recommended-decision: ${JEV_THRESHOLD_DECISION:0.95}
+      next-step: ${JEV_THRESHOLD_NEXT_STEP:0.65}
   analytics:
     max-rows: ${ANALYTICS_MAX_ROWS:200}
     timeout: ${ANALYTICS_TIMEOUT_SECONDS:5}s
