@@ -1,0 +1,81 @@
+@if (detail(); as d) {
+  <header class="detail-header">
+    <h1>{{ d.number }}</h1>
+    <span>{{ L.caseType[d.type] }} · {{ d.productName }}</span>
+    <app-status-badge [status]="pipelineRunning() ? 'PROCESSING' : d.status" />
+  </header>
+
+  <ng-template #panel>
+    <app-decision-panel [detail]="d" [progress]="progress()" />
+    <app-action-bar
+      [detail]="d"
+      [busy]="busy() || pipelineRunning()"
+      (confirm)="confirm()"
+      (decide)="decide($event)"
+      (retry)="retry()"
+    />
+  </ng-template>
+
+  <div class="detail-grid">
+    @if (narrow()) {
+      <mat-expansion-panel class="detail-panel-narrow">
+        <mat-expansion-panel-header>
+          <mat-panel-title>{{ L.detail.showPanel }}</mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="panel-stack"><ng-container [ngTemplateOutlet]="panel" /></div>
+      </mat-expansion-panel>
+    }
+
+    <section class="chat card" [attr.aria-label]="L.detail.assistant">
+      <div #messageLog class="chat__messages" role="log" aria-live="polite">
+        @for (m of chat()?.messages ?? []; track m.id) {
+          <app-message-bubble [message]="m" [text]="messageText(m)" />
+        }
+        @if (streaming()) {
+          <div class="typing" role="status">
+            <span class="typing__dots" aria-hidden="true"><i></i><i></i><i></i></span>{{ L.detail.typing }}
+          </div>
+        }
+      </div>
+
+      <div class="chat__input">
+        <mat-form-field appearance="outline" class="chat__field" subscriptSizing="dynamic">
+          <mat-label>{{ L.detail.chatInput }}</mat-label>
+          <textarea
+            matInput
+            rows="2"
+            [ngModel]="draft()"
+            (ngModelChange)="draft.set($event)"
+            [placeholder]="L.detail.chatPlaceholder"
+            (keydown.enter)="onEnter($event)"
+          ></textarea>
+        </mat-form-field>
+        <div class="chat__buttons">
+          @if (streaming()) {
+            <button mat-stroked-button type="button" (click)="stop()">
+              <mat-icon>stop</mat-icon>{{ L.detail.stop }}
+            </button>
+          } @else {
+            <button mat-flat-button type="button" (click)="send()" [disabled]="!canSend()">
+              <mat-icon>send</mat-icon>{{ L.detail.send }}
+            </button>
+          }
+          <button mat-stroked-button type="button" (click)="reevaluate()" [disabled]="!canReevaluate() || busy()">
+            <mat-icon>autorenew</mat-icon>{{ L.detail.reevaluate }}
+          </button>
+        </div>
+      </div>
+    </section>
+
+    @if (!narrow()) {
+      <aside class="panel-stack" [attr.aria-label]="L.detail.panel">
+        <ng-container [ngTemplateOutlet]="panel" />
+      </aside>
+    }
+  </div>
+} @else if (loadError(); as msg) {
+  <p role="alert" class="warning-text">{{ msg }}</p>
+} @else {
+  <p>{{ L.detail.loading }}</p>
+  <mat-progress-bar mode="indeterminate" />
+}

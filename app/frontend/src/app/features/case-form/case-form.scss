@@ -1,0 +1,49 @@
+.case-form {
+  display: grid;
+  grid-template-columns: minmax(0, 640px) minmax(0, 320px);
+  gap: 32px;
+  align-items: start;
+}
+
+.case-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.field__label {
+  font-weight: 600;
+}
+
+.order-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 16px;
+  font-size: 14px;
+}
+
+.case-form__actions {
+  margin-top: 8px;
+}
+
+.case-form__progress {
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (max-width: 1024px) {
+  .case-form {
+    grid-template-columns: 1fr;
+  }
+}

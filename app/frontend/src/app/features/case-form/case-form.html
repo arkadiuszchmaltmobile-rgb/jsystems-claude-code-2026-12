@@ -1,0 +1,138 @@
+<h1>{{ L.form.title }}</h1>
+
+<div class="case-form">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="case-form__fields">
+    <div class="field">
+      <span class="field__label" id="type-label">{{ L.form.type }}</span>
+      <mat-button-toggle-group formControlName="type" aria-labelledby="type-label">
+        <mat-button-toggle value="COMPLAINT">{{ L.caseType.COMPLAINT }}</mat-button-toggle>
+        <mat-button-toggle value="RETURN">{{ L.caseType.RETURN }}</mat-button-toggle>
+      </mat-button-toggle-group>
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ L.form.orderId }}</mat-label>
+      <input matInput formControlName="orderId" inputmode="numeric" autocomplete="off" (blur)="onOrderBlur()" />
+      @if (orderLoading()) {
+        <mat-hint>{{ L.form.orderLoading }}</mat-hint>
+      } @else if (orderMessage(); as msg) {
+        <mat-hint class="warning-text" role="status"><mat-icon aria-hidden="true">info</mat-icon>{{ msg }}</mat-hint>
+      } @else {
+        <mat-hint>{{ L.form.orderIdHint }}</mat-hint>
+      }
+      @if (form.controls.orderId.hasError('pattern')) {
+        <mat-error>{{ L.errors.orderIdInvalid }}</mat-error>
+      }
+    </mat-form-field>
+
+    @if (order(); as o) {
+      <section class="card order-summary" [attr.aria-label]="L.form.order.title">
+        <strong>{{ L.form.order.title }} {{ o.orderId }}</strong>
+        <span>{{ L.form.order.date }}: {{ o.orderDate }}</span>
+        <span>{{ L.form.order.status }}: {{ o.status }}</span>
+        <span>{{ L.form.order.customer }}: {{ o.customer.name }}</span>
+        <span>{{ L.form.order.history }}: {{ o.history.complaints }} / {{ o.history.returns }}</span>
+      </section>
+    }
+
+    @if (multiItem()) {
+      <mat-form-field appearance="outline">
+        <mat-label>{{ L.form.product }}</mat-label>
+        <mat-select formControlName="productId" (selectionChange)="onProductChosen($event.value)">
+          @for (item of order()!.items; track item.productId) {
+            <mat-option [value]="item.productId">{{ item.name }} ({{ categoryLabel(item.category) }})</mat-option>
+          }
+        </mat-select>
+        <mat-error>{{ L.errors.productRequired }}</mat-error>
+      </mat-form-field>
+    }
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ L.form.category }}</mat-label>
+      <mat-select formControlName="category">
+        @for (c of config()?.categories ?? []; track c.value) {
+          <mat-option [value]="c.value">{{ c.label }}</mat-option>
+        }
+      </mat-select>
+      @if (warnings().category; as w) {
+        <mat-hint class="warning-text"><mat-icon aria-hidden="true">warning</mat-icon>{{ w }}</mat-hint>
+      }
+      <mat-error>{{ serverError('category') ?? L.errors.categoryRequired }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ L.form.model }}</mat-label>
+      <input matInput formControlName="model" autocomplete="off" />
+      @if (warnings().model; as w) {
+        <mat-hint class="warning-text"><mat-icon aria-hidden="true">warning</mat-icon>{{ w }}</mat-hint>
+      }
+      <mat-error>{{ serverError('model') ?? L.errors.modelRequired }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ L.form.purchaseDate }}</mat-label>
+      <input
+        matInput
+        formControlName="purchaseDate"
+        [matDatepicker]="picker"
+        [max]="maxDate()"
+        [placeholder]="L.form.datePlaceholder"
+        autocomplete="off"
+      />
+      <mat-datepicker-toggle matIconSuffix [for]="picker" />
+      <mat-datepicker #picker />
+      @if (warnings().purchaseDate; as w) {
+        <mat-hint class="warning-text"><mat-icon aria-hidden="true">warning</mat-icon>{{ w }}</mat-hint>
+      }
+      <mat-error>
+        @if (form.controls.purchaseDate.hasError('matDatepickerParse')) {
+          {{ L.errors.purchaseDateInvalid }}
+        } @else if (form.controls.purchaseDate.hasError('future') || form.controls.purchaseDate.hasError('matDatepickerMax')) {
+          {{ L.errors.purchaseDateFuture }}
+        } @else {
+          {{ serverError('purchaseDate') ?? L.errors.purchaseDateRequired }}
+        }
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ L.form.reasonCategory }}</mat-label>
+      <mat-select formControlName="reasonCategory">
+        @for (r of reasonOptions(); track r.value) {
+          <mat-option [value]="r.value">{{ r.label }}</mat-option>
+        }
+      </mat-select>
+      <mat-error>{{ serverError('reasonCategory') ?? L.errors.reasonRequired }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ L.form.description }}</mat-label>
+      <textarea matInput formControlName="description" rows="5" [maxlength]="maxDescription"></textarea>
+      <mat-hint align="end">{{ descriptionLength() }} / {{ maxDescription }}</mat-hint>
+      <mat-error>{{ serverError('description') ?? L.errors.descriptionRequired }}</mat-error>
+    </mat-form-field>
+
+    <div class="field">
+      <span class="field__label">{{ L.form.image }}</span>
+      <app-image-drop-zone
+        [file]="form.controls.image.value"
+        [error]="imageMessage()"
+        [disabled]="processing()"
+        (fileSelected)="onImage($event)"
+        (removed)="onImageRemoved()"
+      />
+    </div>
+
+    <div class="case-form__actions">
+      <button mat-flat-button type="submit" [disabled]="processing()">{{ L.form.submit }}</button>
+    </div>
+  </form>
+
+  @if (processing()) {
+    <aside class="card case-form__progress" aria-live="polite">
+      <h2>{{ L.form.processing }}</h2>
+      <mat-progress-bar mode="indeterminate" />
+      <app-progress-steps [steps]="steps()" />
+    </aside>
+  }
+</div>
