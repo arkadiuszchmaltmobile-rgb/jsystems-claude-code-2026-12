@@ -7,6 +7,7 @@ import com.hwservice.copilot.domain.CaseStatus;
 import com.hwservice.copilot.domain.CaseType;
 import com.hwservice.copilot.domain.Decision;
 import com.hwservice.copilot.domain.DecisionSource;
+import com.hwservice.copilot.domain.FieldWarning;
 import com.hwservice.copilot.routing.RoutingOutcome;
 import com.hwservice.copilot.routing.Thresholds;
 import com.hwservice.copilot.rules.RulesResult;
@@ -218,7 +219,7 @@ public class CaseRepository {
                 (Integer) rs.getObject("product_id"), rs.getString("product_name"), rs.getString("category"),
                 rs.getString("model"), rs.getObject("purchase_date", LocalDate.class), rs.getString("reason_category"),
                 rs.getString("description"), fromJson(rs.getString("order_snapshot"), OrderSnapshot.class),
-                fromJson(rs.getString("warnings"), new TypeReference<List<CaseRecord.FieldWarning>>() {
+                fromJson(rs.getString("warnings"), new TypeReference<List<FieldWarning>>() {
                 }),
                 rs.getString("image_path"), CaseStatus.valueOf(rs.getString("status")),
                 decision(rs.getString("proposed_decision")), decision(rs.getString("final_decision")),

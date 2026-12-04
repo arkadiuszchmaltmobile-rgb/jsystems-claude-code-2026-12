@@ -5,6 +5,7 @@ import com.hwservice.copilot.domain.CaseStatus;
 import com.hwservice.copilot.domain.CaseType;
 import com.hwservice.copilot.domain.Decision;
 import com.hwservice.copilot.domain.DecisionSource;
+import com.hwservice.copilot.domain.FieldWarning;
 import com.hwservice.copilot.routing.RoutingOutcome;
 import com.hwservice.copilot.routing.Thresholds;
 import com.hwservice.copilot.rules.OrderPresence;
@@ -66,7 +67,7 @@ class PersistenceIT {
         var now = Instant.parse("2026-07-01T10:00:00Z");
         var record = new CaseRecord(id, cases.nextNumber(), CaseType.COMPLAINT, 1, true, 37, "Nexon X15", "laptop",
                 "Nexon X15", LocalDate.parse("2025-11-03"), "battery issue", "Bateria", sample.findOrder(1).orElseThrow(),
-                List.of(new CaseRecord.FieldWarning("model", "X15", "Nexon X15")), "images/" + id + ".jpg",
+                List.of(new FieldWarning("model", "X15", "Nexon X15")), "images/" + id + ".jpg",
                 CaseStatus.PROCESSING, null, null, null, null, null, LocalDate.parse("2026-07-01"), now, now);
         cases.insert(record);
 
