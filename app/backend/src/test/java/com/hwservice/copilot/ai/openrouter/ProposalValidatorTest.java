@@ -71,6 +71,21 @@ class ProposalValidatorTest {
 
     final ProposalValidator validator = new ProposalValidator();
 
+    /** Regression: months since purchase equal to a policy constant (6 or 24) or 14 days must not crash. */
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(strings = {"2026-01-01", "2024-07-01", "2026-06-17"})
+    void countsEqualToPolicyConstantsDoNotCrash(String purchase) {
+        var base = x15Facts();
+        var r = rules.evaluate(new RuleInput(CaseType.COMPLAINT, "battery issue", LocalDate.parse(purchase),
+                OrderPresence.FOUND, "completed", "Nexon X15", base.image()));
+        var facts = new ProposalFacts(base.type(), base.caseNumber(), base.productName(), base.category(), base.model(),
+                base.reasonCategory(), base.description(), base.warnings(), base.orderSummaryPl(), r, base.jev(),
+                base.thresholds(), base.routing(), base.image(), base.chatAdditions());
+
+        assertThat(validator.validate(facts, proposal("Reklamacja uznana — naprawa lub wymiana", validMessage(),
+                List.of("RK-1", "RK-3")))).isNotNull();
+    }
+
     @Test
     void validProposalPasses() {
         assertThat(validator.validate(x15Facts(), proposal("Reklamacja uznana — naprawa lub wymiana", validMessage(), List.of("RK-1", "RK-3"))))

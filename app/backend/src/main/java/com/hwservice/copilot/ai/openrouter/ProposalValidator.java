@@ -89,12 +89,12 @@ public class ProposalValidator {
     }
 
     private static Set<Long> allowedDays(ProposalFacts facts) {
-        return Set.of(facts.rules().daysSincePurchase(), 14L);
+        return new HashSet<>(List.of(facts.rules().daysSincePurchase(), 14L));
     }
 
     private static Set<Long> allowedMonths(ProposalFacts facts) {
         long months = Period.between(facts.rules().purchaseDate(), facts.rules().businessDate()).toTotalMonths();
-        return Set.of(24L, 6L, months);
+        return new HashSet<>(List.of(24L, 6L, months));
     }
 
     private static void checkCounts(ProposalFacts facts, String text, Pattern pattern, Set<Long> allowed, String unit,
