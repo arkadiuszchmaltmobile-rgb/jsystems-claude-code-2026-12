@@ -1,0 +1,71 @@
+spring:
+  application:
+    name: decision-copilot
+  config:
+    import: optional:file:../../.env[.properties]
+  threads:
+    virtual:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+  mvc:
+    async:
+      request-timeout: 180s
+  datasource:
+    url: jdbc:h2:file:${APP_DATA_DIR:./data}/copilot;AUTO_SERVER=FALSE
+    username: copilot
+    password: copilot-local
+  h2:
+    console:
+      enabled: false
+
+server:
+  compression:
+    enabled: false
+  error:
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  business-date: ${BUSINESS_DATE:2026-07-01}
+  sample-data-dir: ${SAMPLE_DATA_DIR:../../course-materials/exercise-data}
+  data-dir: ${APP_DATA_DIR:./data}
+  models:
+    llm: ${LLM_MODEL:openai/gpt-6-luna}
+    image: ${IMAGE_MODEL:${LLM_MODEL:openai/gpt-6-luna}}
+    jev: ${JEV_MODEL:typesafe/jev-1.13}
+  openrouter:
+    api-key: ${OPENROUTER_API_KEY:}
+    base-url: ${OPENROUTER_BASE_URL:https://openrouter.ai/api/v1}
+    decisions-url: ${OPENROUTER_DECISIONS_URL:https://openrouter.ai/api/alpha/decisions}
+  ai:
+    timeout: ${AI_TIMEOUT_SECONDS:45}s
+    case-budget: 120s
+  jev:
+    # Chosen on the evaluation set (AC-55): eval/reports/20261204-1308.md, offline sweep 0.50-0.95,
+    # highest correct count with no wrong automatic accept. Re-run `.\mvnw.cmd -Peval verify` after changing them.
+    thresholds:
+      known-issue-match: ${JEV_THRESHOLD_KNOWN_ISSUE:0.70}
+      user-caused-damage: ${JEV_THRESHOLD_USER_DAMAGE:0.95}
+      recommended-decision: ${JEV_THRESHOLD_DECISION:0.95}
+      next-step: ${JEV_THRESHOLD_NEXT_STEP:0.65}
+  analytics:
+    max-rows: ${ANALYTICS_MAX_ROWS:200}
+    timeout: ${ANALYTICS_TIMEOUT_SECONDS:5}s
+    db-password: ${ANALYTICS_DB_PASSWORD:analyst-local}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+  h2:
+    console:
+      enabled: true

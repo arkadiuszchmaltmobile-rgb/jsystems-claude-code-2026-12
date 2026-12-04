@@ -1,0 +1,74 @@
+<h1>{{ L.analytics.title }}</h1>
+
+<div class="analytics">
+  @if (chat.messages.length === 0) {
+    <section class="card">
+      <p>{{ L.analytics.intro }}</p>
+      <h2>{{ L.analytics.examplesTitle }}</h2>
+      <div class="examples">
+        @for (q of L.analytics.examples; track q) {
+          <button mat-stroked-button type="button" (click)="ask(q)">{{ q }}</button>
+        }
+      </div>
+    </section>
+  }
+
+  <div class="messages" role="log" aria-live="polite">
+    @for (m of chat.messages; track m.id) {
+      <div class="bubble" [class.bubble--user]="m.role === 'user'" [class.bubble--assistant]="m.role !== 'user'">
+        @for (part of m.parts; track $index) {
+          @switch (part.type) {
+            @case ('text') {
+              @if (m.role === 'user') {
+                <div>{{ textOf(part) }}</div>
+              } @else {
+                <markdown [data]="textOf(part)" />
+              }
+            }
+            @case ('data-table') {
+              <app-result-table [table]="tableOf(part)" />
+            }
+            @case ('data-sql') {
+              <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                  <mat-panel-title>{{ L.analytics.showSql }}</mat-panel-title>
+                </mat-expansion-panel-header>
+                <pre><code>{{ sqlOf(part) }}</code></pre>
+              </mat-expansion-panel>
+            }
+          }
+        }
+      </div>
+    }
+    @if (streaming()) {
+      <div class="muted" role="status">{{ L.detail.typing }}</div>
+    }
+    @if (chat.error) {
+      <p class="warning-text" role="alert">
+        <mat-icon aria-hidden="true">error</mat-icon>{{ L.errors.analytics }}
+      </p>
+    }
+  </div>
+
+  <div class="input-row">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ L.analytics.input }}</mat-label>
+      <textarea
+        matInput
+        rows="2"
+        [ngModel]="draft()"
+        (ngModelChange)="draft.set($event)"
+        (keydown.enter)="onEnter($event)"
+      ></textarea>
+    </mat-form-field>
+    @if (streaming()) {
+      <button mat-stroked-button type="button" (click)="chat.stop()">
+        <mat-icon>stop</mat-icon>{{ L.detail.stop }}
+      </button>
+    } @else {
+      <button mat-flat-button type="button" (click)="ask(draft())" [disabled]="!draft().trim()">
+        <mat-icon>send</mat-icon>{{ L.detail.send }}
+      </button>
+    }
+  </div>
+</div>

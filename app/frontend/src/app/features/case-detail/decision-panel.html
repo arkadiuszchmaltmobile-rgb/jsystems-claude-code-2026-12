@@ -1,0 +1,153 @@
+@if (progress(); as steps) {
+  <section class="card">
+    <h2>{{ L.detail.progress }}</h2>
+    <app-progress-steps [steps]="steps" />
+  </section>
+}
+
+@if (evaluation()?.failedStepLabel; as failed) {
+  <p class="warning-text" role="status">
+    <mat-icon aria-hidden="true">error</mat-icon>{{ L.detail.failedStep }}: {{ failed }}
+  </p>
+}
+
+<section>
+  <h2>{{ L.detail.rules }}</h2>
+  @if (rules().length) {
+    <div class="table-scroll">
+    <table mat-table [dataSource]="rules()" class="data-table">
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>{{ L.detail.ruleId }}</th>
+        <td mat-cell *matCellDef="let r">
+          <strong>{{ rule(r).id }}</strong>
+          @if (rule(r).hard) {
+            <span class="muted"> ({{ L.detail.hardRule }})</span>
+          }
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>{{ L.detail.ruleName }}</th>
+        <td mat-cell *matCellDef="let r">{{ rule(r).name }}</td>
+      </ng-container>
+      <ng-container matColumnDef="outcome">
+        <th mat-header-cell *matHeaderCellDef>{{ L.detail.ruleResult }}</th>
+        <td mat-cell *matCellDef="let r">
+          @switch (rule(r).outcome) {
+            @case ('PASS') {
+              <span class="row-flag row-flag--ok"><mat-icon aria-hidden="true">check_circle</mat-icon>{{ L.ruleOutcome.PASS }}</span>
+            }
+            @case ('FAIL') {
+              <span class="row-flag row-flag--bad"><mat-icon aria-hidden="true">cancel</mat-icon>{{ L.ruleOutcome.FAIL }}</span>
+            }
+            @default {
+              <span class="row-flag"><mat-icon aria-hidden="true">help</mat-icon>{{ L.ruleOutcome.NO_DATA }}</span>
+            }
+          }
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="value">
+        <th mat-header-cell *matHeaderCellDef>{{ L.detail.ruleValue }}</th>
+        <td mat-cell *matCellDef="let r">{{ rule(r).value ?? '—' }}</td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="ruleColumns"></tr>
+      <tr mat-row *matRowDef="let r; columns: ruleColumns" [class.below-threshold]="rule(r).outcome === 'FAIL'"></tr>
+    </table>
+    </div>
+  } @else {
+    <p class="placeholder">{{ stepPlaceholder('RULES') }}</p>
+  }
+</section>
+
+<section>
+  <h2>{{ L.detail.jev }}</h2>
+  @if (jev().length) {
+    <div class="table-scroll">
+    <table mat-table [dataSource]="jev()" class="data-table">
+      <ng-container matColumnDef="label">
+        <th mat-header-cell *matHeaderCellDef>{{ L.detail.judgment }}</th>
+        <td mat-cell *matCellDef="let j">{{ judgment(j).label }}</td>
+      </ng-container>
+      <ng-container matColumnDef="value">
+        <th mat-header-cell *matHeaderCellDef>{{ L.detail.value }}</th>
+        <td mat-cell *matCellDef="let j">{{ judgment(j).valueLabel }}</td>
+      </ng-container>
+      <ng-container matColumnDef="probability">
+        <th mat-header-cell *matHeaderCellDef>{{ L.detail.probability }}</th>
+        <td mat-cell *matCellDef="let j">{{ judgment(j).probability | percent: '1.0-0' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="threshold">
+        <th mat-header-cell *matHeaderCellDef>{{ L.detail.threshold }}</th>
+        <td mat-cell *matCellDef="let j">
+          {{ judgment(j).threshold | percent: '1.0-0' }}
+          @if (judgment(j).belowThreshold) {
+            <span class="row-flag row-flag--bad" data-testid="below-threshold">
+              <mat-icon aria-hidden="true">warning</mat-icon>{{ L.detail.belowThreshold }}
+            </span>
+          } @else {
+            <span class="row-flag row-flag--ok"><mat-icon aria-hidden="true">check</mat-icon>{{ L.detail.aboveThreshold }}</span>
+          }
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="jevColumns"></tr>
+      <tr mat-row *matRowDef="let j; columns: jevColumns" [class.below-threshold]="judgment(j).belowThreshold"></tr>
+    </table>
+    </div>
+  } @else {
+    <p class="placeholder">{{ stepPlaceholder('JEV') }}</p>
+  }
+</section>
+
+<section>
+  <h2>{{ L.detail.routing }}</h2>
+  @if (evaluation()?.routing; as routing) {
+    <p><strong>{{ routingLabel(routing.outcome) }}</strong> — {{ routing.reason }}</p>
+    @if (routing.triggers.length) {
+      <div class="triggers" [attr.aria-label]="L.detail.triggers">
+        @for (t of routing.triggers; track t) {
+          <span class="badge badge--human">{{ t }}</span>
+        }
+      </div>
+    }
+    @if (evaluation()?.conflict?.present) {
+      <p class="warning-text"><mat-icon aria-hidden="true">sync_problem</mat-icon>{{ L.detail.conflict }}: {{ evaluation()?.conflict?.descriptionPl }}</p>
+    }
+  } @else {
+    <p class="placeholder">{{ stepPlaceholder('PROPOSAL') }}</p>
+  }
+</section>
+
+<section>
+  <h2>{{ L.detail.warnings }}</h2>
+  @if (detail().warnings.length) {
+    <ul>
+      @for (w of detail().warnings; track w.field) {
+        <li class="warning-text">
+          <mat-icon aria-hidden="true">warning</mat-icon>
+          {{ warningLabel(w.field) }}: {{ L.detail.entered }} {{ w.entered }}, {{ L.detail.inOrder }} {{ w.order }}
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="muted">{{ L.detail.noWarnings }}</p>
+  }
+</section>
+
+<mat-expansion-panel>
+  <mat-expansion-panel-header>
+    <mat-panel-title>{{ L.detail.image }}</mat-panel-title>
+  </mat-expansion-panel-header>
+  <img [src]="detail().imageUrl" [alt]="L.detail.imageAlt" class="thumb" loading="lazy" />
+  @if (evaluation()?.imageDescription?.summaryPl; as summary) {
+    <p>{{ summary }}</p>
+  } @else {
+    <p class="placeholder">{{ stepPlaceholder('IMAGE') }}</p>
+  }
+  @if (imageFields().length) {
+    <dl>
+      @for (f of imageFields(); track f.label) {
+        <dt>{{ f.label }}</dt>
+        <dd>{{ f.value }}</dd>
+      }
+    </dl>
+  }
+</mat-expansion-panel>

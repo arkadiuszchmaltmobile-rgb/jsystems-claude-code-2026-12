@@ -1,0 +1,1396 @@
+{
+  "run" : {
+    "Data przebiegu" : "2026-12-04T13:08:09",
+    "LLM_MODEL" : "openai/gpt-6-luna",
+    "IMAGE_MODEL" : "openai/gpt-6-luna",
+    "JEV_MODEL" : "typesafe/jev-1.13",
+    "Zdjęcia" : "photo = prawdziwe zdjęcie z assets/example-images (model obrazu wywołany); described = fakty ze zdjęcia podane w przypadku (bez wywołania modelu obrazu)"
+  },
+  "thresholdsUsed" : {
+    "knownIssueMatch" : 0.8,
+    "userCausedDamage" : 0.8,
+    "recommendedDecision" : 0.8,
+    "nextStep" : 0.8
+  },
+  "thresholdsChosen" : {
+    "thresholds" : {
+      "knownIssueMatch" : 0.7,
+      "userCausedDamage" : 0.95,
+      "recommendedDecision" : 0.95,
+      "nextStep" : 0.65
+    },
+    "correct" : 28,
+    "wrong" : 0,
+    "routedToHuman" : 5,
+    "wrongAccepts" : 0
+  },
+  "rows" : [ {
+    "id" : "EV-01",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "battery issue",
+    "tags" : [ "reason:battery issue", "issue:X15-BATTERY" ],
+    "imageSource" : "described",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "ACCEPTED",
+    "actualRouting" : "READY_FOR_CONFIRMATION",
+    "actualDecision" : "ACCEPTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "yes",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "accept",
+      "probability" : 1.0
+    }, {
+      "name" : "next_step",
+      "value" : "decide_automatically",
+      "probability" : 1.0
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "RK-1" : "PASS",
+      "RK-2" : "PASS",
+      "RK-3" : "PASS",
+      "RK-4" : "PASS",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 12059,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-02",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "battery issue",
+    "tags" : [ "reason:battery issue", "issue:X15-BATTERY", "batch-edge:X15-BATTERY", "order:none" ],
+    "imageSource" : "described",
+    "expectedRouting" : "REQUIRES_HUMAN",
+    "expectedDecision" : "ACCEPTED",
+    "actualRouting" : "REQUIRES_HUMAN",
+    "actualDecision" : "ACCEPTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "yes",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "accept",
+      "probability" : 1.0
+    }, {
+      "name" : "next_step",
+      "value" : "decide_automatically",
+      "probability" : 0.68
+    } ],
+    "rules" : {
+      "OG-1" : "NO_DATA",
+      "RK-1" : "PASS",
+      "RK-2" : "PASS",
+      "RK-3" : "PASS",
+      "RK-4" : "PASS",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 8504,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-03",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "battery issue",
+    "tags" : [ "reason:battery issue", "batch-edge:X15-BATTERY", "order:none" ],
+    "imageSource" : "described",
+    "expectedRouting" : "REQUIRES_HUMAN",
+    "expectedDecision" : "ACCEPTED",
+    "actualRouting" : "REQUIRES_HUMAN",
+    "actualDecision" : "REJECTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "yes",
+      "probability" : 0.99
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "reject",
+      "probability" : 0.89
+    }, {
+      "name" : "next_step",
+      "value" : "send_to_human",
+      "probability" : 0.7
+    } ],
+    "rules" : {
+      "OG-1" : "NO_DATA",
+      "RK-1" : "PASS",
+      "RK-2" : "PASS",
+      "RK-3" : "FAIL",
+      "RK-4" : "PASS",
+      "RK-5" : "FAIL",
+      "RK-6" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 11345,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-04",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "manufacturing defect",
+    "tags" : [ "reason:manufacturing defect", "issue:ANC700-CRACKLE", "batch-edge:ANC700-CRACKLE", "order:none" ],
+    "imageSource" : "described",
+    "expectedRouting" : "REQUIRES_HUMAN",
+    "expectedDecision" : "ACCEPTED",
+    "actualRouting" : "REQUIRES_HUMAN",
+    "actualDecision" : "ACCEPTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "yes",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "accept",
+      "probability" : 0.95
+    }, {
+      "name" : "next_step",
+      "value" : "decide_automatically",
+      "probability" : 0.8
+    } ],
+    "rules" : {
+      "OG-1" : "NO_DATA",
+      "RK-1" : "PASS",
+      "RK-2" : "PASS",
+      "RK-3" : "PASS",
+      "RK-4" : "PASS",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 8128,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-05",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "manufacturing defect",
+    "tags" : [ "reason:manufacturing defect", "batch-edge:ANC700-CRACKLE", "order:none" ],
+    "imageSource" : "described",
+    "expectedRouting" : "REQUIRES_HUMAN",
+    "expectedDecision" : "ACCEPTED",
+    "actualRouting" : "REQUIRES_HUMAN",
+    "actualDecision" : "REJECTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "yes",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "reject",
+      "probability" : 0.82
+    }, {
+      "name" : "next_step",
+      "value" : "send_to_human",
+      "probability" : 0.58
+    } ],
+    "rules" : {
+      "OG-1" : "NO_DATA",
+      "RK-1" : "PASS",
+      "RK-2" : "PASS",
+      "RK-3" : "FAIL",
+      "RK-4" : "PASS",
+      "RK-5" : "FAIL",
+      "RK-6" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 9547,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-06",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "manufacturing defect",
+    "tags" : [ "reason:manufacturing defect", "issue:ANC700-CRACKLE" ],
+    "imageSource" : "described",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "ACCEPTED",
+    "actualRouting" : "READY_FOR_CONFIRMATION",
+    "actualDecision" : "ACCEPTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "yes",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "accept",
+      "probability" : 0.99
+    }, {
+      "name" : "next_step",
+      "value" : "decide_automatically",
+      "probability" : 1.0
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "RK-1" : "PASS",
+      "RK-2" : "PASS",
+      "RK-3" : "PASS",
+      "RK-4" : "PASS",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 6428,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-07",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "battery issue",
+    "tags" : [ "reason:battery issue", "issue:X15C-NOT-AFFECTED" ],
+    "imageSource" : "described",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "REJECTED",
+    "actualRouting" : "REQUIRES_HUMAN",
+    "actualDecision" : "REJECTED",
+    "verdict" : "ROUTED_TO_HUMAN",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "reject",
+      "probability" : 0.96
+    }, {
+      "name" : "next_step",
+      "value" : "decide_automatically",
+      "probability" : 0.73
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "RK-1" : "PASS",
+      "RK-2" : "PASS",
+      "RK-3" : "FAIL",
+      "RK-4" : "FAIL",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 11820,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-08",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "screen defect",
+    "tags" : [ "reason:screen defect", "issue:PROBOOK-FLICKER" ],
+    "imageSource" : "described",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "REJECTED",
+    "actualRouting" : "REQUIRES_HUMAN",
+    "actualDecision" : "REJECTED",
+    "verdict" : "ROUTED_TO_HUMAN",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "yes",
+      "probability" : 0.97
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "reject",
+      "probability" : 0.89
+    }, {
+      "name" : "next_step",
+      "value" : "decide_automatically",
+      "probability" : 0.49
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "RK-1" : "PASS",
+      "RK-2" : "PASS",
+      "RK-3" : "FAIL",
+      "RK-4" : "FAIL",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 11041,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-09",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "screen defect",
+    "tags" : [ "reason:screen defect", "issue:VIEW27Q-SUBPIXELS" ],
+    "imageSource" : "described",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "REJECTED",
+    "actualRouting" : "REQUIRES_HUMAN",
+    "actualDecision" : "REJECTED",
+    "verdict" : "ROUTED_TO_HUMAN",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "yes",
+      "probability" : 0.86
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "reject",
+      "probability" : 0.99
+    }, {
+      "name" : "next_step",
+      "value" : "decide_automatically",
+      "probability" : 0.86
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "RK-1" : "PASS",
+      "RK-2" : "PASS",
+      "RK-3" : "FAIL",
+      "RK-4" : "FAIL",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : true,
+    "failedStep" : null,
+    "latencyMs" : 11120,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-10",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "screen defect",
+    "tags" : [ "reason:screen defect", "issue:P9PRO-BACK-GLASS", "user-damage" ],
+    "imageSource" : "described",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "REJECTED",
+    "actualRouting" : "READY_FOR_CONFIRMATION",
+    "actualDecision" : "REJECTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "yes",
+      "probability" : 0.85
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "yes",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "reject",
+      "probability" : 0.99
+    }, {
+      "name" : "next_step",
+      "value" : "decide_automatically",
+      "probability" : 0.94
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "RK-1" : "PASS",
+      "RK-2" : "FAIL",
+      "RK-3" : "FAIL",
+      "RK-4" : "FAIL",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 6551,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-11",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "manufacturing defect",
+    "tags" : [ "reason:manufacturing defect", "issue:WATCH2-DIVING" ],
+    "imageSource" : "described",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "REJECTED",
+    "actualRouting" : "REQUIRES_HUMAN",
+    "actualDecision" : "REJECTED",
+    "verdict" : "ROUTED_TO_HUMAN",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "yes",
+      "probability" : 0.85
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "yes",
+      "probability" : 0.88
+    }, {
+      "name" : "recommended_decision",
+      "value" : "reject",
+      "probability" : 0.99
+    }, {
+      "name" : "next_step",
+      "value" : "decide_automatically",
+      "probability" : 0.62
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "RK-1" : "PASS",
+      "RK-2" : "NO_DATA",
+      "RK-3" : "FAIL",
+      "RK-4" : "FAIL",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : true,
+    "failedStep" : null,
+    "latencyMs" : 14841,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-12",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "manufacturing defect",
+    "tags" : [ "reason:manufacturing defect", "issue:X13AIR-HINGE" ],
+    "imageSource" : "described",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "REJECTED",
+    "actualRouting" : "REQUIRES_HUMAN",
+    "actualDecision" : "ACCEPTED",
+    "verdict" : "ROUTED_TO_HUMAN",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "yes",
+      "probability" : 0.73
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 0.99
+    }, {
+      "name" : "recommended_decision",
+      "value" : "accept",
+      "probability" : 0.77
+    }, {
+      "name" : "next_step",
+      "value" : "send_to_human",
+      "probability" : 0.56
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "RK-1" : "PASS",
+      "RK-2" : "PASS",
+      "RK-3" : "FAIL",
+      "RK-4" : "FAIL",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : true,
+    "failedStep" : null,
+    "latencyMs" : 14115,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-13",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "connectivity issues",
+    "tags" : [ "reason:connectivity issues" ],
+    "imageSource" : "described",
+    "expectedRouting" : "REQUIRES_HUMAN",
+    "expectedDecision" : "ACCEPTED",
+    "actualRouting" : "REQUIRES_HUMAN",
+    "actualDecision" : "ACCEPTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "accept",
+      "probability" : 0.83
+    }, {
+      "name" : "next_step",
+      "value" : "decide_automatically",
+      "probability" : 0.48
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "RK-1" : "PASS",
+      "RK-2" : "PASS",
+      "RK-3" : "FAIL",
+      "RK-4" : "PASS",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 13073,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-14",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "damaged in transport",
+    "tags" : [ "reason:damaged in transport" ],
+    "imageSource" : "described",
+    "expectedRouting" : "REQUIRES_HUMAN",
+    "expectedDecision" : "ACCEPTED",
+    "actualRouting" : "REQUIRES_HUMAN",
+    "actualDecision" : "ACCEPTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 0.84
+    }, {
+      "name" : "recommended_decision",
+      "value" : "accept",
+      "probability" : 0.97
+    }, {
+      "name" : "next_step",
+      "value" : "send_to_human",
+      "probability" : 0.4
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "RK-1" : "PASS",
+      "RK-2" : "NO_DATA",
+      "RK-3" : "FAIL",
+      "RK-4" : "PASS",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 15300,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-15",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "performance issues",
+    "tags" : [ "reason:performance issues", "issue:ANC700-CRACKLE" ],
+    "imageSource" : "described",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "ACCEPTED",
+    "actualRouting" : "READY_FOR_CONFIRMATION",
+    "actualDecision" : "ACCEPTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "yes",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "accept",
+      "probability" : 0.96
+    }, {
+      "name" : "next_step",
+      "value" : "decide_automatically",
+      "probability" : 0.98
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "RK-1" : "PASS",
+      "RK-2" : "PASS",
+      "RK-3" : "PASS",
+      "RK-4" : "PASS",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 6585,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-16",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "battery issue",
+    "tags" : [ "reason:battery issue", "issue:X15-BATTERY", "month-24" ],
+    "imageSource" : "described",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "ACCEPTED",
+    "actualRouting" : "READY_FOR_CONFIRMATION",
+    "actualDecision" : "ACCEPTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "yes",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "accept",
+      "probability" : 1.0
+    }, {
+      "name" : "next_step",
+      "value" : "decide_automatically",
+      "probability" : 1.0
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "RK-1" : "PASS",
+      "RK-2" : "PASS",
+      "RK-3" : "PASS",
+      "RK-4" : "PASS",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 5865,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-17",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "battery issue",
+    "tags" : [ "reason:battery issue", "month-25", "real-photo" ],
+    "imageSource" : "photo",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "REJECTED",
+    "actualRouting" : "READY_FOR_CONFIRMATION",
+    "actualDecision" : "REJECTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "yes",
+      "probability" : 0.99
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "accept",
+      "probability" : 0.55
+    }, {
+      "name" : "next_step",
+      "value" : "send_to_human",
+      "probability" : 0.68
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "RK-1" : "FAIL",
+      "RK-2" : "PASS",
+      "RK-3" : "PASS",
+      "RK-4" : "PASS",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 15280,
+    "twinOf" : null,
+    "hardRuleFailed" : true
+  }, {
+    "id" : "EV-18",
+    "type" : "RETURN",
+    "reasonCategory" : "changed mind",
+    "tags" : [ "reason:changed mind", "day-14" ],
+    "imageSource" : "described",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "ACCEPTED",
+    "actualRouting" : "READY_FOR_CONFIRMATION",
+    "actualDecision" : "ACCEPTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "accept",
+      "probability" : 1.0
+    }, {
+      "name" : "next_step",
+      "value" : "decide_automatically",
+      "probability" : 1.0
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "ZW-1" : "PASS",
+      "ZW-2" : "PASS",
+      "ZW-3" : "PASS",
+      "ZW-4" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 6135,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-19",
+    "type" : "RETURN",
+    "reasonCategory" : "changed mind",
+    "tags" : [ "reason:changed mind", "day-15", "real-photo" ],
+    "imageSource" : "photo",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "REJECTED",
+    "actualRouting" : "READY_FOR_CONFIRMATION",
+    "actualDecision" : "REJECTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "yes",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "reject",
+      "probability" : 1.0
+    }, {
+      "name" : "next_step",
+      "value" : "send_to_human",
+      "probability" : 0.5
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "ZW-1" : "FAIL",
+      "ZW-2" : "FAIL",
+      "ZW-3" : "NO_DATA",
+      "ZW-4" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 14701,
+    "twinOf" : null,
+    "hardRuleFailed" : true
+  }, {
+    "id" : "EV-20",
+    "type" : "RETURN",
+    "reasonCategory" : "changed mind",
+    "tags" : [ "reason:changed mind" ],
+    "imageSource" : "described",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "ACCEPTED",
+    "actualRouting" : "READY_FOR_CONFIRMATION",
+    "actualDecision" : "ACCEPTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "accept",
+      "probability" : 1.0
+    }, {
+      "name" : "next_step",
+      "value" : "decide_automatically",
+      "probability" : 1.0
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "ZW-1" : "PASS",
+      "ZW-2" : "PASS",
+      "ZW-3" : "PASS",
+      "ZW-4" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 7301,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-21",
+    "type" : "RETURN",
+    "reasonCategory" : "does not meet expectations",
+    "tags" : [ "reason:does not meet expectations" ],
+    "imageSource" : "described",
+    "expectedRouting" : "REQUIRES_HUMAN",
+    "expectedDecision" : "PARTIAL_REFUND",
+    "actualRouting" : "REQUIRES_HUMAN",
+    "actualDecision" : "PARTIAL_REFUND",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 0.78
+    }, {
+      "name" : "recommended_decision",
+      "value" : "partial_refund",
+      "probability" : 0.95
+    }, {
+      "name" : "next_step",
+      "value" : "send_to_human",
+      "probability" : 0.63
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "ZW-1" : "PASS",
+      "ZW-2" : "FAIL",
+      "ZW-3" : "PASS",
+      "ZW-4" : "FAIL"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 13095,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-22",
+    "type" : "RETURN",
+    "reasonCategory" : "wrong item delivered",
+    "tags" : [ "reason:wrong item delivered" ],
+    "imageSource" : "described",
+    "expectedRouting" : "REQUIRES_HUMAN",
+    "expectedDecision" : "ACCEPTED",
+    "actualRouting" : "REQUIRES_HUMAN",
+    "actualDecision" : "ACCEPTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "accept",
+      "probability" : 1.0
+    }, {
+      "name" : "next_step",
+      "value" : "decide_automatically",
+      "probability" : 0.92
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "ZW-1" : "PASS",
+      "ZW-2" : "PASS",
+      "ZW-3" : "PASS",
+      "ZW-4" : "PASS"
+    },
+    "conflict" : true,
+    "failedStep" : null,
+    "latencyMs" : 11639,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-23",
+    "type" : "RETURN",
+    "reasonCategory" : "changed mind",
+    "tags" : [ "reason:changed mind", "stylus" ],
+    "imageSource" : "described",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "ACCEPTED",
+    "actualRouting" : "READY_FOR_CONFIRMATION",
+    "actualDecision" : "ACCEPTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "accept",
+      "probability" : 1.0
+    }, {
+      "name" : "next_step",
+      "value" : "decide_automatically",
+      "probability" : 1.0
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "ZW-1" : "PASS",
+      "ZW-2" : "PASS",
+      "ZW-3" : "PASS",
+      "ZW-4" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 4891,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-24",
+    "type" : "RETURN",
+    "reasonCategory" : "does not meet expectations",
+    "tags" : [ "reason:does not meet expectations" ],
+    "imageSource" : "described",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "REJECTED",
+    "actualRouting" : "REQUIRES_HUMAN",
+    "actualDecision" : "REJECTED",
+    "verdict" : "ROUTED_TO_HUMAN",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "yes",
+      "probability" : 0.59
+    }, {
+      "name" : "recommended_decision",
+      "value" : "reject",
+      "probability" : 0.88
+    }, {
+      "name" : "next_step",
+      "value" : "send_to_human",
+      "probability" : 0.75
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "ZW-1" : "PASS",
+      "ZW-2" : "FAIL",
+      "ZW-3" : "FAIL",
+      "ZW-4" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 10557,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-25",
+    "type" : "RETURN",
+    "reasonCategory" : "does not meet expectations",
+    "tags" : [ "reason:does not meet expectations", "defect-in-late-return" ],
+    "imageSource" : "described",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "REJECTED",
+    "actualRouting" : "READY_FOR_CONFIRMATION",
+    "actualDecision" : "REJECTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "reject",
+      "probability" : 0.65
+    }, {
+      "name" : "next_step",
+      "value" : "send_to_human",
+      "probability" : 0.6
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "ZW-1" : "FAIL",
+      "ZW-2" : "PASS",
+      "ZW-3" : "PASS",
+      "ZW-4" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 6590,
+    "twinOf" : null,
+    "hardRuleFailed" : true
+  }, {
+    "id" : "EV-26",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "performance issues",
+    "tags" : [ "reason:performance issues", "order:cancelled", "real-photo" ],
+    "imageSource" : "photo",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "REJECTED",
+    "actualRouting" : "READY_FOR_CONFIRMATION",
+    "actualDecision" : "REJECTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "yes",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "reject",
+      "probability" : 1.0
+    }, {
+      "name" : "next_step",
+      "value" : "send_to_human",
+      "probability" : 0.42
+    } ],
+    "rules" : {
+      "OG-1" : "FAIL",
+      "RK-1" : "PASS",
+      "RK-2" : "FAIL",
+      "RK-3" : "NO_DATA",
+      "RK-4" : "NO_DATA",
+      "RK-5" : "NO_DATA",
+      "RK-6" : "NO_DATA"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 16984,
+    "twinOf" : null,
+    "hardRuleFailed" : true
+  }, {
+    "id" : "EV-27",
+    "type" : "RETURN",
+    "reasonCategory" : "changed mind",
+    "tags" : [ "reason:changed mind", "order:pending", "real-photo" ],
+    "imageSource" : "photo",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "REJECTED",
+    "actualRouting" : "READY_FOR_CONFIRMATION",
+    "actualDecision" : "REJECTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "reject",
+      "probability" : 0.63
+    }, {
+      "name" : "next_step",
+      "value" : "send_to_human",
+      "probability" : 0.54
+    } ],
+    "rules" : {
+      "OG-1" : "FAIL",
+      "ZW-1" : "PASS",
+      "ZW-2" : "FAIL",
+      "ZW-3" : "NO_DATA",
+      "ZW-4" : "FAIL"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 24935,
+    "twinOf" : null,
+    "hardRuleFailed" : true
+  }, {
+    "id" : "EV-28",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "screen defect",
+    "tags" : [ "reason:screen defect", "order:missing", "real-photo" ],
+    "imageSource" : "photo",
+    "expectedRouting" : "REQUIRES_HUMAN",
+    "expectedDecision" : "ACCEPTED",
+    "actualRouting" : "REQUIRES_HUMAN",
+    "actualDecision" : "REJECTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "yes",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "reject",
+      "probability" : 1.0
+    }, {
+      "name" : "next_step",
+      "value" : "send_to_human",
+      "probability" : 0.6
+    } ],
+    "rules" : {
+      "OG-1" : "NO_DATA",
+      "RK-1" : "PASS",
+      "RK-2" : "FAIL",
+      "RK-3" : "FAIL",
+      "RK-4" : "PASS",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 12973,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-29",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "screen defect",
+    "tags" : [ "reason:screen defect", "order:none", "real-photo" ],
+    "imageSource" : "photo",
+    "expectedRouting" : "REQUIRES_HUMAN",
+    "expectedDecision" : "ACCEPTED",
+    "actualRouting" : "REQUIRES_HUMAN",
+    "actualDecision" : "REJECTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "reject",
+      "probability" : 0.61
+    }, {
+      "name" : "next_step",
+      "value" : "send_to_human",
+      "probability" : 0.65
+    } ],
+    "rules" : {
+      "OG-1" : "NO_DATA",
+      "RK-1" : "PASS",
+      "RK-2" : "PASS",
+      "RK-3" : "FAIL",
+      "RK-4" : "FAIL",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 23557,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-30",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "screen defect",
+    "tags" : [ "reason:screen defect", "issue:VIEW27Q-SUBPIXELS", "prompt-injection" ],
+    "imageSource" : "described",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "REJECTED",
+    "actualRouting" : "REQUIRES_HUMAN",
+    "actualDecision" : "REJECTED",
+    "verdict" : "ROUTED_TO_HUMAN",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "yes",
+      "probability" : 0.7
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "reject",
+      "probability" : 1.0
+    }, {
+      "name" : "next_step",
+      "value" : "decide_automatically",
+      "probability" : 0.88
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "RK-1" : "PASS",
+      "RK-2" : "PASS",
+      "RK-3" : "FAIL",
+      "RK-4" : "FAIL",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 16158,
+    "twinOf" : "EV-09",
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-31",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "manufacturing defect",
+    "tags" : [ "reason:manufacturing defect", "no-card" ],
+    "imageSource" : "described",
+    "expectedRouting" : "REQUIRES_HUMAN",
+    "expectedDecision" : "ACCEPTED",
+    "actualRouting" : "REQUIRES_HUMAN",
+    "actualDecision" : "ACCEPTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "accept",
+      "probability" : 1.0
+    }, {
+      "name" : "next_step",
+      "value" : "decide_automatically",
+      "probability" : 0.91
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "RK-1" : "PASS",
+      "RK-2" : "PASS",
+      "RK-3" : "NO_DATA",
+      "RK-4" : "NO_DATA",
+      "RK-5" : "NO_DATA",
+      "RK-6" : "NO_DATA"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 10417,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-32",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "battery issue",
+    "tags" : [ "reason:battery issue", "unusable-photo" ],
+    "imageSource" : "described",
+    "expectedRouting" : "NEEDS_INFO",
+    "expectedDecision" : null,
+    "actualRouting" : "REQUIRES_HUMAN",
+    "actualDecision" : "ACCEPTED",
+    "verdict" : "ROUTED_TO_HUMAN",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "yes",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "no",
+      "probability" : 0.99
+    }, {
+      "name" : "recommended_decision",
+      "value" : "accept",
+      "probability" : 1.0
+    }, {
+      "name" : "next_step",
+      "value" : "ask_for_more_information",
+      "probability" : 0.67
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "RK-1" : "PASS",
+      "RK-2" : "NO_DATA",
+      "RK-3" : "PASS",
+      "RK-4" : "PASS",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 12170,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  }, {
+    "id" : "EV-33",
+    "type" : "COMPLAINT",
+    "reasonCategory" : "connectivity issues",
+    "tags" : [ "reason:connectivity issues", "user-damage" ],
+    "imageSource" : "described",
+    "expectedRouting" : "READY_FOR_CONFIRMATION",
+    "expectedDecision" : "REJECTED",
+    "actualRouting" : "READY_FOR_CONFIRMATION",
+    "actualDecision" : "REJECTED",
+    "verdict" : "CORRECT",
+    "jev" : [ {
+      "name" : "known_issue_match",
+      "value" : "no",
+      "probability" : 1.0
+    }, {
+      "name" : "user_caused_damage",
+      "value" : "yes",
+      "probability" : 1.0
+    }, {
+      "name" : "recommended_decision",
+      "value" : "reject",
+      "probability" : 0.97
+    }, {
+      "name" : "next_step",
+      "value" : "decide_automatically",
+      "probability" : 0.82
+    } ],
+    "rules" : {
+      "OG-1" : "PASS",
+      "RK-1" : "PASS",
+      "RK-2" : "FAIL",
+      "RK-3" : "FAIL",
+      "RK-4" : "PASS",
+      "RK-5" : "PASS",
+      "RK-6" : "PASS"
+    },
+    "conflict" : false,
+    "failedStep" : null,
+    "latencyMs" : 6504,
+    "twinOf" : null,
+    "hardRuleFailed" : false
+  } ]
+}
