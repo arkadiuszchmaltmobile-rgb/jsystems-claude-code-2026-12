@@ -1,0 +1,22 @@
+spring:
+  config:
+    import: ""
+  datasource:
+    url: jdbc:h2:mem:copilot-${random.uuid};DB_CLOSE_DELAY=-1
+
+app:
+  business-date: 2026-07-01
+  sample-data-dir: ../../course-materials/exercise-data
+  data-dir: ./target/test-data
+  models:
+    llm: test/llm
+    image: test/image
+    jev: typesafe/jev-1.13
+  openrouter:
+    # Sentinel key: TAC-001-06 checks that it never reaches a response body or log line.
+    api-key: sk-or-test-sentinel-0000
+    base-url: http://localhost:1/api/v1
+    decisions-url: http://localhost:1/api/alpha/decisions
+  ai:
+    timeout: 5s
+    case-budget: 30s

@@ -1,0 +1,83 @@
+# Known-issue labels and batch windows (PRD 11.2, ADR-000 D-09).
+# `quote` is copied verbatim from the product card in ${SAMPLE_DATA_DIR}/kb/<card>.md; a test checks that.
+# `reasons` lists the reason categories the entry applies to.
+# Products listed with an empty `issues` list have a card but no serial defects.
+products:
+  - name: Nexon X15
+    card: nexon-x15.md
+    issues:
+      - id: X15-BATTERY
+        title: przyspieszona degradacja ogniwa baterii
+        label: QUALIFYING
+        batchFrom: 2025-10-01
+        reasons: [battery issue]
+        quote: "Reklamacje z tym objawem kwalifikuja sie do wymiany baterii lub urzadzenia w ramach gwarancji."
+  - name: Nexon X15 Creator
+    card: nexon-x15-creator.md
+    issues:
+      - id: X15C-NOT-AFFECTED
+        title: wariant Creator nie jest objety problemem baterii X15
+        label: EXCLUDED
+        reasons: [battery issue]
+        quote: "Wariant Creator NIE jest objety problemem baterii modelu X15 (inne ogniwo, 80 Wh)."
+  - name: SonicWave ANC 700
+    card: sonicwave-anc-700.md
+    issues:
+      - id: ANC700-CRACKLE
+        title: trzeszczenie prawej sluchawki przy ANC
+        label: QUALIFYING
+        batchTo: 2024-10-31
+        reasons: [manufacturing defect, performance issues, connectivity issues]
+        quote: "Pierwsze partie (do 2024-10): trzeszczenie prawej sluchawki przy ANC - wada uznawana, wymiana na nowy egzemplarz."
+  - name: Aurix ProBook 14
+    card: aurix-probook-14.md
+    issues:
+      - id: PROBOOK-FLICKER
+        title: migotanie ekranu OLED przy 90 Hz po sterowniku 31.0.101
+        label: EXCLUDED
+        reasons: [screen defect, performance issues]
+        quote: "Sporadyczne migotanie ekranu OLED przy 90 Hz po aktualizacji sterownika 31.0.101 - usuwane aktualizacja firmware, nie kwalifikuje sie jako wada sprzetowa."
+  - name: Aurix View 27Q
+    card: aurix-view-27q.md
+    issues:
+      - id: VIEW27Q-SUBPIXELS
+        title: do 3 martwych subpikseli
+        label: EXCLUDED
+        reasons: [screen defect, manufacturing defect]
+        quote: "Do 3 martwych subpikseli miesci sie w normie ISO - nie kwalifikuje sie do reklamacji."
+  - name: Pixelon P9 Pro
+    card: pixelon-p9-pro.md
+    issues:
+      - id: P9PRO-BACK-GLASS
+        title: pekniecia szkla tylnego po upadku
+        label: EXCLUDED
+        reasons: [screen defect, manufacturing defect]
+        quote: "Szklo tylne podatne na pekniecia przy upadku z <1 m - uszkodzenie mechaniczne, nie podlega gwarancji, mozliwa platna naprawa."
+  - name: Velar Watch 2
+    card: velar-watch-2.md
+    issues:
+      - id: WATCH2-DIVING
+        title: uszkodzenia po nurkowaniu z aparatura
+        label: EXCLUDED
+        reasons: [manufacturing defect, performance issues, screen defect]
+        quote: "Uszczelnienie 5 ATM - uszkodzenia po nurkowaniu z aparatura nie podlegaja gwarancji."
+  - name: Nexon X13 Air
+    card: nexon-x13-air.md
+    issues:
+      - id: X13AIR-HINGE
+        title: zawiasy wrazliwe na otwieranie za rog pokrywy
+        label: EXCLUDED
+        reasons: [manufacturing defect]
+        quote: "Zawiasy wrazliwe na otwieranie za rog pokrywy."
+  - name: Nexon Tab S8
+    card: nexon-tab-s8.md
+    issues: []
+  - name: Pixelon P9 Lite
+    card: pixelon-p9-lite.md
+    issues: []
+  - name: PrimeLink AX6 Router
+    card: primelink-ax6-router.md
+    issues: []
+  - name: Velar Slim 17
+    card: velar-slim-17.md
+    issues: []

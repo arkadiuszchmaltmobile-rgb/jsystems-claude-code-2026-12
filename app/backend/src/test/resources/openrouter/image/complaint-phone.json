@@ -1,0 +1,119 @@
+{
+ "id": "gen-1796380237-6eyv0DRA7uuc8J9fphMA",
+ "object": "response",
+ "created_at": 1796380237,
+ "model": "openai/gpt-6-luna",
+ "status": "completed",
+ "completed_at": 1796380242,
+ "output": [
+  {
+   "id": "rs_0a19c51ad8bfa494016b12964e603c8193b325cb1d4614e3e8",
+   "type": "reasoning",
+   "status": "completed",
+   "summary": [],
+   "encrypted_content": "<removed-in-capture>"
+  },
+  {
+   "id": "msg_tmp_n2uuz3i3lw",
+   "type": "message",
+   "role": "assistant",
+   "status": "completed",
+   "content": [
+    {
+     "type": "output_text",
+     "text": "{\"isElectronicDevice\":true,\"usable\":true,\"damageVisible\":false,\"userCausedLikely\":\"UNCLEAR\",\"summaryPl\":\"Widoczny jest smartfon z tylną obudową w kolorze ciemnoniebieskim. Na zdjęciu nie widać wyraźnych uszkodzeń obudowy ani aparatu; sprawności działania nie da się ocenić na podstawie fotografii. Widoczne logo Apple nie odpowiada podanemu modelowi Pixelon P9 Pro.\"}",
+     "annotations": [],
+     "logprobs": []
+    }
+   ],
+   "phase": "final_answer"
+  }
+ ],
+ "error": null,
+ "incomplete_details": null,
+ "access_programs": null,
+ "tools": [],
+ "tool_choice": "auto",
+ "parallel_tool_calls": true,
+ "max_output_tokens": null,
+ "temperature": 1,
+ "top_p": 1,
+ "presence_penalty": 0,
+ "frequency_penalty": 0,
+ "top_logprobs": 0,
+ "max_tool_calls": null,
+ "metadata": {},
+ "background": false,
+ "previous_response_id": null,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "store": false,
+ "instructions": null,
+ "text": {
+  "format": {
+   "type": "json_schema",
+   "name": "ImageDescription",
+   "strict": true,
+   "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "isElectronicDevice",
+     "usable",
+     "damageVisible",
+     "userCausedLikely",
+     "summaryPl"
+    ],
+    "properties": {
+     "isElectronicDevice": {
+      "type": "boolean"
+     },
+     "usable": {
+      "type": "boolean"
+     },
+     "damageVisible": {
+      "type": "boolean"
+     },
+     "userCausedLikely": {
+      "type": "string",
+      "enum": [
+       "YES",
+       "NO",
+       "UNCLEAR"
+      ]
+     },
+     "summaryPl": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ },
+ "reasoning": {
+  "context": "all_turns",
+  "effort": "medium",
+  "mode": "standard",
+  "summary": "detailed"
+ },
+ "safety_identifier": null,
+ "prompt_cache_key": null,
+ "prompt_cache_options": null,
+ "usage": {
+  "input_tokens": 390,
+  "input_tokens_details": {
+   "cached_tokens": 0
+  },
+  "output_tokens": 284,
+  "output_tokens_details": {
+   "reasoning_tokens": 166
+  },
+  "total_tokens": 674,
+  "cost": 0,
+  "is_byok": true,
+  "cost_details": {
+   "upstream_inference_cost": 0.000181,
+   "upstream_inference_input_cost": 3.9e-05,
+   "upstream_inference_output_cost": 0.000142
+  }
+ }
+}

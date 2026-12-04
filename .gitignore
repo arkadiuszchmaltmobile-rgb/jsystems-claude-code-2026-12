@@ -36,3 +36,6 @@ playwright/.cache/
 **/target/
 *.class
 /.idea
+
+# Decision Copilot runtime data (H2 file, resized images)
+app/backend/data/
