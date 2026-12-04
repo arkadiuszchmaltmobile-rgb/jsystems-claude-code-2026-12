@@ -5,7 +5,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatTableModule } from '@angular/material/table';
-import { format, isValid, parseISO, startOfYear } from 'date-fns';
+import { format, isValid, max, parseISO, startOfDay, startOfYear } from 'date-fns';
 import { CasesService } from '../../core/api/cases.service';
 import { ConfigService } from '../../core/api/config.service';
 import { OverrideStats, StatsRow } from '../../core/api/models';
@@ -86,6 +86,7 @@ export class Stats {
   protected readonly columns = ['key', 'decisions', 'overrides', 'share'];
   protected readonly stats = signal<OverrideStats | null>(null);
   protected readonly error = signal<string | null>(null);
+  private readonly reasonLabels = signal<Record<string, string>>({});
 
   readonly period = new FormGroup({
     from: new FormControl<Date | null>(null),
@@ -98,7 +99,10 @@ export class Stats {
     return [
       { title: L.stats.total, rows: [{ ...s.total, key: L.stats.total }] },
       { title: L.stats.byType, rows: s.byType.map((r) => ({ ...r, key: this.typeLabel(r.key) })) },
-      { title: L.stats.byReasonCategory, rows: s.byReasonCategory },
+      {
+        title: L.stats.byReasonCategory,
+        rows: s.byReasonCategory.map((r) => ({ ...r, key: this.reasonLabels()[r.key] ?? r.key })),
+      },
       { title: L.stats.byProduct, rows: s.byProduct },
     ];
   });
@@ -106,8 +110,12 @@ export class Stats {
   constructor() {
     this.config.load().subscribe({
       next: (cfg) => {
-        const today = parseISO(cfg.businessDate);
-        this.period.setValue({ from: startOfYear(today), to: today });
+        // decided_at uses the real clock while the business date may be earlier: end on the later of the two
+        this.reasonLabels.set(
+          Object.fromEntries(Object.values(cfg.reasonCategories).flat().map((o) => [o.value, o.label])),
+        );
+        const business = parseISO(cfg.businessDate);
+        this.period.setValue({ from: startOfYear(business), to: max([business, startOfDay(new Date())]) });
         this.load();
       },
       error: (e: unknown) => this.error.set(problemMessage(e, L.errors.generic)),
